@@ -188,9 +188,13 @@ final class SlatsGame: SKScene {
         scoreLabel.horizontalAlignmentMode = .left
         scoreLabel.verticalAlignmentMode = .center
 
+        // Keep the score below the status bar (clock) by
+        // offsetting it by the device's top safe-area inset.
+        let topInset = view?.safeAreaInsets.top ?? 0
+
         scoreLabel.position = CGPoint(
             x: 18,
-            y: size.height - 34
+            y: size.height - max(topInset, 16) - 18
         )
 
         textLayer.addChild(scoreLabel)
