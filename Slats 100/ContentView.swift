@@ -414,8 +414,7 @@ final class SlatsGame: SKScene {
 
     private func currentGrowthSpeed() -> CGFloat {
 
-        return 1.9 + 1.2 * (
-            1.0 - exp(-CGFloat(score) * 0.03)
+        return 1.9 + 0.036 * CGFloat(score
         )
     }
 
